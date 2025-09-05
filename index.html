@@ -1072,6 +1072,74 @@
             to { transform: rotate(360deg); }
         }
 
+        /* Algorithm Explanation */
+        .algorithm-explanation {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 3px solid var(--green);
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+            line-height: 1.7;
+        }
+
+        .algorithm-explanation h3 {
+            color: var(--green);
+            margin-bottom: 1rem;
+            font-family: var(--font-futuristic);
+        }
+
+        /* Avatar Summary Tab */
+        .avatar-summary-tab {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 3px solid var(--blue);
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .avatar-summary-tab.active {
+            display: block;
+        }
+
+        .summary-tab-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .summary-tab-title {
+            font-size: 1.2rem;
+            color: var(--blue);
+            font-family: var(--font-futuristic);
+        }
+
+        .summary-tab-content {
+            color: #ccc;
+            line-height: 1.7;
+        }
+
+        .summary-tab-content .highlight {
+            color: var(--blue);
+        }
+
+        .toggle-summary-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--white);
+            border: 1px solid var(--blue);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .toggle-summary-btn:hover {
+            background: rgba(0, 176, 240, 0.2);
+        }
+
         /* Responsive */
         @media (max-width: 768px) {
             .container { padding: 1rem; }
@@ -1284,60 +1352,192 @@
                     <div id="usernameStatus" class="availability-status"></div>
                 </div>
                 
-                <div class="question-section">
-                    <div class="question-title">1. Purpose of this Avatar?</div>
-                    <div style="display: flex; gap: 1rem;">
-                        <textarea id="avatarPurpose" placeholder="e.g., To launch a sustainable tech startup, to build a global network of artists, to explore spiritual growth..."></textarea>
-                        <button class="random-btn" onclick="generateRandomPurpose()">RANDOM</button>
-                    </div>
-                </div>
-                
-                <div class="question-section">
-                    <div class="question-title">2. What does this Avatar seek?</div>
-                    <div style="display: flex; gap: 1rem;">
-                        <textarea id="avatarLookingFor" placeholder="e.g., Seed funding and mentorship, collaborators for a film project, a community focused on mindfulness..."></textarea>
-                        <button class="random-btn" onclick="generateRandomAspiration()">RANDOM</button>
-                    </div>
-                </div>
-                
-                <div class="question-section">
-                    <div class="question-title">3. Is this Avatar's purpose Personal, Professional, or Spiritual?</div>
-                    <select id="avatarReason">
+                <div class="input-group">
+                    <label for="avatarReason" class="input-label">1. Is this Avatar's purpose Professional, Personal, or Spiritual?</label>
+                    <select id="avatarReason" onchange="updateQuestions()">
+                        <option value="">Select Purpose</option>
                         <option value="PROFESSIONAL">Professional</option>
                         <option value="PERSONAL">Personal</option>
                         <option value="SPIRITUAL">Spiritual</option>
                     </select>
                 </div>
                 
-                <div class="question-section">
-                    <div class="question-title">4. What is this Avatar's primary strength?</div>
-                    <div style="display: flex; gap: 1rem;">
-                        <input type="text" id="avatarStrength" placeholder="e.g., Strategic thinking, creativity, empathy, leadership..." style="flex: 1;" />
-                        <button class="random-btn" onclick="generateRandomStrength()">RANDOM</button>
+                <div id="algorithmExplanation" class="algorithm-explanation" style="display: none;">
+                    <h3>IPNOTEC Intelligence Algorithm:</h3>
+                    <p id="explanationText"></p>
+                </div>
+                
+                <div id="professionalQuestions" class="question-set" style="display: none;">
+                    <div class="question-section">
+                        <div class="question-title">1. What is your professional vision?</div>
+                        <div style="display: flex; gap: 1rem;">
+                            <textarea id="avatarPurposeProfessional" placeholder="e.g., To launch a sustainable tech startup, to build a global network of professionals, to revolutionize an industry..."></textarea>
+                            <button class="random-btn" onclick="generateRandomPurpose('PROFESSIONAL')">RANDOM</button>
+                        </div>
+                    </div>
+                    
+                    <div class="question-section">
+                        <div class="question-title">2. What professional resources do you seek?</div>
+                        <div style="display: flex; gap: 1rem;">
+                            <textarea id="avatarLookingForProfessional" placeholder="e.g., Seed funding and mentorship, collaborators for a project, industry connections..."></textarea>
+                            <button class="random-btn" onclick="generateRandomAspiration('PROFESSIONAL')">RANDOM</button>
+                        </div>
+                    </div>
+                    
+                    <div class="question-section">
+                        <div class="question-title">3. What is your primary professional strength?</div>
+                        <div style="display: flex; gap: 1rem;">
+                            <input type="text" id="avatarStrengthProfessional" placeholder="e.g., Strategic thinking, leadership, technical expertise..." style="flex: 1;" />
+                            <button class="random-btn" onclick="generateRandomStrength('PROFESSIONAL')">RANDOM</button>
+                        </div>
+                    </div>
+                    
+                    <div class="question-section">
+                        <div class="question-title">4. What professional challenge do you aim to overcome?</div>
+                        <div style="display: flex; gap: 1rem;">
+                            <textarea id="avatarChallengeProfessional" placeholder="e.g., Market competition, funding limitations, scaling challenges..."></textarea>
+                            <button class="random-btn" onclick="generateRandomChallenge('PROFESSIONAL')">RANDOM</button>
+                        </div>
+                    </div>
+                    
+                    <div class="question-section">
+                        <div class="question-title">5. What professional legacy do you want to leave?</div>
+                        <div style="display: flex; gap: 1rem;">
+                            <textarea id="avatarLegacyProfessional" placeholder="e.g., Industry innovation, company culture, mentorship programs..."></textarea>
+                            <button class="random-btn" onclick="generateRandomLegacy('PROFESSIONAL')">RANDOM</button>
+                        </div>
+                    </div>
+                    
+                    <div class="question-section">
+                        <div class="question-title">6. How do you measure professional success?</div>
+                        <div style="display: flex; gap: 1rem;">
+                            <textarea id="avatarSuccessProfessional" placeholder="e.g., Revenue growth, team size, market impact, awards..."></textarea>
+                            <button class="random-btn" onclick="generateRandomSuccess('PROFESSIONAL')">RANDOM</button>
+                        </div>
+                    </div>
+                    
+                    <div class="question-section">
+                        <div class="question-title">7. What is your professional timeline?</div>
+                        <div style="display: flex; gap: 1rem;">
+                            <input type="text" id="avatarTimelineProfessional" placeholder="e.g., 5-year plan, quarterly goals, milestone targets..." style="flex: 1;" />
+                            <button class="random-btn" onclick="generateRandomTimeline('PROFESSIONAL')">RANDOM</button>
+                        </div>
                     </div>
                 </div>
                 
-                <div class="question-section">
-                    <div class="question-title">5. What challenge does this Avatar aim to overcome?</div>
-                    <div style="display: flex; gap: 1rem;">
-                        <textarea id="avatarChallenge" placeholder="e.g., Fear of failure, limited resources, lack of connections..."></textarea>
-                        <button class="random-btn" onclick="generateRandomChallenge()">RANDOM</button>
+                <div id="personalQuestions" class="question-set" style="display: none;">
+                    <div class="question-section">
+                        <div class="question-title">1. What is your personal growth vision?</div>
+                        <div style="display: flex; gap: 1rem;">
+                            <textarea id="avatarPurposePersonal" placeholder="e.g., To achieve work-life balance, to develop new skills, to build meaningful relationships..."></textarea>
+                            <button class="random-btn" onclick="generateRandomPurpose('PERSONAL')">RANDOM</button>
+                        </div>
+                    </div>
+                    
+                    <div class="question-section">
+                        <div class="question-title">2. What personal resources do you seek?</div>
+                        <div style="display: flex; gap: 1rem;">
+                            <textarea id="avatarLookingForPersonal" placeholder="e.g., Supportive community, learning resources, wellness practices..."></textarea>
+                            <button class="random-btn" onclick="generateRandomAspiration('PERSONAL')">RANDOM</button>
+                        </div>
+                    </div>
+                    
+                    <div class="question-section">
+                        <div class="question-title">3. What is your primary personal strength?</div>
+                        <div style="display: flex; gap: 1rem;">
+                            <input type="text" id="avatarStrengthPersonal" placeholder="e.g., Empathy, creativity, resilience..." style="flex: 1;" />
+                            <button class="random-btn" onclick="generateRandomStrength('PERSONAL')">RANDOM</button>
+                        </div>
+                    </div>
+                    
+                    <div class="question-section">
+                        <div class="question-title">4. What personal challenge do you aim to overcome?</div>
+                        <div style="display: flex; gap: 1rem;">
+                            <textarea id="avatarChallengePersonal" placeholder="e.g., Self-doubt, time management, communication skills..."></textarea>
+                            <button class="random-btn" onclick="generateRandomChallenge('PERSONAL')">RANDOM</button>
+                        </div>
+                    </div>
+                    
+                    <div class="question-section">
+                        <div class="question-title">5. What personal legacy do you want to leave?</div>
+                        <div style="display: flex; gap: 1rem;">
+                            <textarea id="avatarLegacyPersonal" placeholder="e.g., Strong family bonds, personal growth journey, positive impact on others..."></textarea>
+                            <button class="random-btn" onclick="generateRandomLegacy('PERSONAL')">RANDOM</button>
+                        </div>
+                    </div>
+                    
+                    <div class="question-section">
+                        <div class="question-title">6. How do you measure personal success?</div>
+                        <div style="display: flex; gap: 1rem;">
+                            <textarea id="avatarSuccessPersonal" placeholder="e.g., Happiness, relationships, personal achievements..."></textarea>
+                            <button class="random-btn" onclick="generateRandomSuccess('PERSONAL')">RANDOM</button>
+                        </div>
+                    </div>
+                    
+                    <div class="question-section">
+                        <div class="question-title">7. What is your approach to personal growth?</div>
+                        <div style="display: flex; gap: 1rem;">
+                            <input type="text" id="avatarApproachPersonal" placeholder="e.g., Daily habits, mindfulness practices, learning goals..." style="flex: 1;" />
+                            <button class="random-btn" onclick="generateRandomApproach('PERSONAL')">RANDOM</button>
+                        </div>
                     </div>
                 </div>
                 
-                <div class="question-section">
-                    <div class="question-title">6. What legacy does this Avatar want to leave?</div>
-                    <div style="display: flex; gap: 1rem;">
-                        <textarea id="avatarLegacy" placeholder="e.g., Revolutionize an industry, inspire future generations, create sustainable change..."></textarea>
-                        <button class="random-btn" onclick="generateRandomLegacy()">RANDOM</button>
+                <div id="spiritualQuestions" class="question-set" style="display: none;">
+                    <div class="question-section">
+                        <div class="question-title">1. What is your spiritual vision?</div>
+                        <div style="display: flex; gap: 1rem;">
+                            <textarea id="avatarPurposeSpiritual" placeholder="e.g., To achieve inner peace, to understand universal consciousness, to serve humanity..."></textarea>
+                            <button class="random-btn" onclick="generateRandomPurpose('SPIRITUAL')">RANDOM</button>
+                        </div>
                     </div>
-                </div>
-                
-                <div class="question-section">
-                    <div class="question-title">7. How does this Avatar measure success?</div>
-                    <div style="display: flex; gap: 1rem;">
-                        <textarea id="avatarSuccess" placeholder="e.g., Financial freedom, positive impact, personal growth, creative expression..."></textarea>
-                        <button class="random-btn" onclick="generateRandomSuccess()">RANDOM</button>
+                    
+                    <div class="question-section">
+                        <div class="question-title">2. What spiritual resources do you seek?</div>
+                        <div style="display: flex; gap: 1rem;">
+                            <textarea id="avatarLookingForSpiritual" placeholder="e.g., Meditation guidance, spiritual community, ancient wisdom..."></textarea>
+                            <button class="random-btn" onclick="generateRandomAspiration('SPIRITUAL')">RANDOM</button>
+                        </div>
+                    </div>
+                    
+                    <div class="question-section">
+                        <div class="question-title">3. What is your primary spiritual strength?</div>
+                        <div style="display: flex; gap: 1rem;">
+                            <input type="text" id="avatarStrengthSpiritual" placeholder="e.g., Intuition, compassion, presence..." style="flex: 1;" />
+                            <button class="random-btn" onclick="generateRandomStrength('SPIRITUAL')">RANDOM</button>
+                        </div>
+                    </div>
+                    
+                    <div class="question-section">
+                        <div class="question-title">4. What spiritual challenge do you aim to overcome?</div>
+                        <div style="display: flex; gap: 1rem;">
+                            <textarea id="avatarChallengeSpiritual" placeholder="e.g., Ego attachment, fear of the unknown, distraction..."></textarea>
+                            <button class="random-btn" onclick="generateRandomChallenge('SPIRITUAL')">RANDOM</button>
+                        </div>
+                    </div>
+                    
+                    <div class="question-section">
+                        <div class="question-title">5. What spiritual legacy do you want to leave?</div>
+                        <div style="display: flex; gap: 1rem;">
+                            <textarea id="avatarLegacySpiritual" placeholder="e.g., Awakened consciousness, spiritual teachings, healing energy..."></textarea>
+                            <button class="random-btn" onclick="generateRandomLegacy('SPIRITUAL')">RANDOM</button>
+                        </div>
+                    </div>
+                    
+                    <div class="question-section">
+                        <div class="question-title">6. How do you measure spiritual success?</div>
+                        <div style="display: flex; gap: 1rem;">
+                            <textarea id="avatarSuccessSpiritual" placeholder="e.g., Inner peace, connection to source, service to others..."></textarea>
+                            <button class="random-btn" onclick="generateRandomSuccess('SPIRITUAL')">RANDOM</button>
+                        </div>
+                    </div>
+                    
+                    <div class="question-section">
+                        <div class="question-title">7. What is your spiritual practice?</div>
+                        <div style="display: flex; gap: 1rem;">
+                            <input type="text" id="avatarPracticeSpiritual" placeholder="e.g., Meditation, prayer, energy work, rituals..." style="flex: 1;" />
+                            <button class="random-btn" onclick="generateRandomPractice('SPIRITUAL')">RANDOM</button>
+                        </div>
                     </div>
                 </div>
                 
@@ -1521,6 +1721,7 @@
         let usernameAvailable = false;
         let currentIID = '';
         let avatars = JSON.parse(localStorage.getItem('ipnotecAvatars')) || [];
+        let currentAvatarType = '';
         
         // Set global color for the UI
         function setGlobalColor(color) {
@@ -1604,6 +1805,38 @@
                 // Scroll to next section after typing completes
                 document.getElementById('avatars').scrollIntoView({ behavior: 'smooth', block: 'center' });
             });
+        }
+        
+        // Update questions based on selected avatar type
+        function updateQuestions() {
+            const avatarReason = document.getElementById('avatarReason').value;
+            const algorithmExplanation = document.getElementById('algorithmExplanation');
+            const explanationText = document.getElementById('explanationText');
+            
+            // Hide all question sets
+            document.getElementById('professionalQuestions').style.display = 'none';
+            document.getElementById('personalQuestions').style.display = 'none';
+            document.getElementById('spiritualQuestions').style.display = 'none';
+            
+            // Show explanation and appropriate questions
+            if (avatarReason) {
+                algorithmExplanation.style.display = 'block';
+                currentAvatarType = avatarReason;
+                
+                if (avatarReason === 'PROFESSIONAL') {
+                    document.getElementById('professionalQuestions').style.display = 'block';
+                    explanationText.innerHTML = "Professional avatars use a <span class='highlight'>time-bound algorithm</span> with structured outcomes. Your Future11 tribe will connect at specific intervals (10:01 AM/PM daily) for focused discussions with tangible outcomes. Summary extracts will be generated after each session to track progress and action items.";
+                } else if (avatarReason === 'PERSONAL') {
+                    document.getElementById('personalQuestions').style.display = 'block';
+                    explanationText.innerHTML = "Personal avatars use a <span class='highlight'>flexible algorithm</span> focused on growth and well-being. Your Future11 tribe will connect based on mutual availability, with an emphasis on supportive conversations and personal development. Summaries will focus on insights and reflections rather than action items.";
+                } else if (avatarReason === 'SPIRITUAL') {
+                    document.getElementById('spiritualQuestions').style.display = 'block';
+                    explanationText.innerHTML = "Spiritual avatars use a <span class='highlight'>self-directed algorithm</span> that adapts to your journey. Your Future11 tribe will connect when energies align, with discussions focused on consciousness expansion and universal wisdom. Summaries will capture transformative insights and synchronicities.";
+                }
+            } else {
+                algorithmExplanation.style.display = 'none';
+                currentAvatarType = '';
+            }
         }
         
         // Check username availability
@@ -1697,102 +1930,252 @@
             document.getElementById('futureName').value = randomName;
         }
         
-        function generateRandomPurpose() {
-            const purposes = [
-                "To create a sustainable future through technology",
-                "To bridge the gap between art and commerce",
-                "To revolutionize education through immersive experiences",
-                "To build communities that transcend physical boundaries",
-                "To explore the intersection of consciousness and technology",
-                "To develop solutions for global health challenges",
-                "To create economic opportunities in underserved communities"
-            ];
-            document.getElementById('avatarPurpose').value = purposes[Math.floor(Math.random() * purposes.length)];
+        // Random question generators for each avatar type
+        function generateRandomPurpose(type) {
+            const purposes = {
+                PROFESSIONAL: [
+                    "To create a sustainable future through technology",
+                    "To bridge the gap between innovation and market needs",
+                    "To revolutionize an industry with disruptive solutions",
+                    "To build a globally recognized brand",
+                    "To create economic opportunities in emerging markets"
+                ],
+                PERSONAL: [
+                    "To achieve work-life balance and personal fulfillment",
+                    "To develop new skills and expand my capabilities",
+                    "To build meaningful relationships and connections",
+                    "To create a lifestyle that aligns with my values",
+                    "To explore my passions and creative expressions"
+                ],
+                SPIRITUAL: [
+                    "To achieve inner peace and enlightenment",
+                    "To understand the nature of consciousness",
+                    "To serve humanity with compassion and wisdom",
+                    "To connect with universal energy and source",
+                    "To explore the mysteries of existence"
+                ]
+            };
+            const randomPurpose = purposes[type][Math.floor(Math.random() * purposes[type].length)];
+            document.getElementById(`avatarPurpose${type}`).value = randomPurpose;
         }
         
-        function generateRandomAspiration() {
-            const aspirations = [
-                "Funding for a breakthrough in renewable energy storage",
-                "A team of bio-engineers to create sustainable materials",
-                "A platform that connects global artisans with a modern market",
-                "To pioneer new forms of immersive digital art and experiences",
-                "A community dedicated to urban farming and food security",
-                "Mentorship from leaders in the AI and machine learning space",
-                "Collaborators for a documentary on cultural preservation"
-            ];
-            document.getElementById('avatarLookingFor').value = aspirations[Math.floor(Math.random() * aspirations.length)];
+        function generateRandomAspiration(type) {
+            const aspirations = {
+                PROFESSIONAL: [
+                    "Funding for a breakthrough technology",
+                    "A team of experts to scale my venture",
+                    "Mentorship from industry leaders",
+                    "Global partnerships for market expansion",
+                    "Resources to develop a prototype"
+                ],
+                PERSONAL: [
+                    "A supportive community for personal growth",
+                    "Learning resources to develop new skills",
+                    "Guidance for life transformation",
+                    "Wellness practices for balance",
+                    "Connections with like-minded individuals"
+                ],
+                SPIRITUAL: [
+                    "Guidance from enlightened teachers",
+                    "A community for spiritual practice",
+                    "Ancient wisdom texts and teachings",
+                    "Retreat spaces for deep meditation",
+                    "Energy healing tools and techniques"
+                ]
+            };
+            const randomAspiration = aspirations[type][Math.floor(Math.random() * aspirations[type].length)];
+            document.getElementById(`avatarLookingFor${type}`).value = randomAspiration;
         }
         
-        function generateRandomStrength() {
-            const strengths = [
-                "Strategic foresight",
-                "Creative problem-solving",
-                "Empathetic leadership",
-                "Technical innovation",
-                "Cross-cultural communication",
-                "Resilience in uncertainty",
-                "Ability to inspire others"
-            ];
-            document.getElementById('avatarStrength').value = strengths[Math.floor(Math.random() * strengths.length)];
+        function generateRandomStrength(type) {
+            const strengths = {
+                PROFESSIONAL: [
+                    "Strategic foresight",
+                    "Leadership capabilities",
+                    "Technical expertise",
+                    "Problem-solving skills",
+                    "Innovation mindset"
+                ],
+                PERSONAL: [
+                    "Empathetic communication",
+                    "Creative expression",
+                    "Resilience in challenges",
+                    "Adaptability to change",
+                    "Emotional intelligence"
+                ],
+                SPIRITUAL: [
+                    "Intuitive perception",
+                    "Compassionate service",
+                    "Mindful presence",
+                    "Energy sensitivity",
+                    "Universal connection"
+                ]
+            };
+            const randomStrength = strengths[type][Math.floor(Math.random() * strengths[type].length)];
+            document.getElementById(`avatarStrength${type}`).value = randomStrength;
         }
         
-        function generateRandomChallenge() {
-            const challenges = [
-                "Overcoming self-doubt and imposter syndrome",
-                "Navigating complex regulatory environments",
-                "Securing funding without compromising vision",
-                "Balancing innovation with practical implementation",
-                "Building diverse and inclusive teams",
-                "Scaling solutions without losing quality",
-                "Maintaining authenticity in a competitive landscape"
-            ];
-            document.getElementById('avatarChallenge').value = challenges[Math.floor(Math.random() * challenges.length)];
+        function generateRandomChallenge(type) {
+            const challenges = {
+                PROFESSIONAL: [
+                    "Navigating market competition",
+                    "Securing adequate funding",
+                    "Building the right team",
+                    "Scaling operations efficiently",
+                    "Adapting to industry changes"
+                ],
+                PERSONAL: [
+                    "Overcoming self-limiting beliefs",
+                    "Managing time effectively",
+                    "Maintaining work-life balance",
+                    "Developing consistent habits",
+                    "Communicating needs clearly"
+                ],
+                SPIRITUAL: [
+                    "Transcending ego identification",
+                    "Releasing attachment to outcomes",
+                    "Maintaining practice consistency",
+                    "Integrating spiritual insights into daily life",
+                    "Navigating the dark night of the soul"
+                ]
+            };
+            const randomChallenge = challenges[type][Math.floor(Math.random() * challenges[type].length)];
+            document.getElementById(`avatarChallenge${type}`).value = randomChallenge;
         }
         
-        function generateRandomLegacy() {
-            const legacies = [
-                "Creating systems that empower future generations",
-                "Establishing new paradigms for human collaboration",
-                "Preserving cultural heritage through digital means",
-                "Making advanced technology accessible to all",
-                "Transforming how we relate to our environment",
-                "Building bridges between disparate communities",
-                "Inspiring a new wave of ethical innovation"
-            ];
-            document.getElementById('avatarLegacy').value = legacies[Math.floor(Math.random() * legacies.length)];
+        function generateRandomLegacy(type) {
+            const legacies = {
+                PROFESSIONAL: [
+                    "Creating systems that empower future generations",
+                    "Establishing new industry standards",
+                    "Mentoring the next wave of innovators",
+                    "Building a sustainable business model",
+                    "Transforming how people work and live"
+                ],
+                PERSONAL: [
+                    "Strong family bonds and relationships",
+                    "A personal growth journey that inspires others",
+                    "Positive impact on my community",
+                    "A life lived with authenticity and purpose",
+                    "Memories and experiences that enrich others"
+                ],
+                SPIRITUAL: [
+                    "Awakened consciousness in others",
+                    "Spiritual teachings that transcend time",
+                    "Healing energy that transforms communities",
+                    "A portal to higher dimensions of being",
+                    "A legacy of unconditional love and service"
+                ]
+            };
+            const randomLegacy = legacies[type][Math.floor(Math.random() * legacies[type].length)];
+            document.getElementById(`avatarLegacy${type}`).value = randomLegacy;
         }
         
-        function generateRandomSuccess() {
-            const successMetrics = [
-                "Number of lives positively impacted",
-                "Degree of environmental restoration achieved",
-                "Cultural artifacts preserved for future generations",
-                "Communities formed and sustained",
-                "Barriers broken down between disciplines",
-                "New models of collaboration established",
-                "Personal growth and self-realization"
-            ];
-            document.getElementById('avatarSuccess').value = successMetrics[Math.floor(Math.random() * successMetrics.length)];
+        function generateRandomSuccess(type) {
+            const successMetrics = {
+                PROFESSIONAL: [
+                    "Revenue growth and profitability",
+                    "Market share and industry impact",
+                    "Team size and talent retention",
+                    "Innovation patents and IP created",
+                    "Awards and industry recognition"
+                ],
+                PERSONAL: [
+                    "Happiness and life satisfaction",
+                    "Quality of relationships and connections",
+                    "Personal achievements and milestones",
+                    "Health and well-being indicators",
+                    "Learning and growth experiences"
+                ],
+                SPIRITUAL: [
+                    "Inner peace and contentment",
+                    "Depth of connection to source",
+                    "Service to others and compassion",
+                    "Clarity of purpose and meaning",
+                    "Freedom from suffering and attachment"
+                ]
+            };
+            const randomSuccess = successMetrics[type][Math.floor(Math.random() * successMetrics[type].length)];
+            document.getElementById(`avatarSuccess${type}`).value = randomSuccess;
         }
         
-        // Generate avatar
+        function generateRandomTimeline() {
+            const timelines = [
+                "5-year expansion plan with quarterly milestones",
+                "3-phase development with 6-month intervals",
+                "Annual growth targets with monthly reviews",
+                "10-year vision with yearly strategic objectives",
+                "Project-based roadmap with specific deadlines"
+            ];
+            document.getElementById('avatarTimelineProfessional').value = timelines[Math.floor(Math.random() * timelines.length)];
+        }
+        
+        function generateRandomApproach() {
+            const approaches = [
+                "Daily meditation and mindfulness practices",
+                "Weekly learning sessions and skill development",
+                "Regular self-reflection and journaling",
+                "Balance between work, rest, and play",
+                "Continuous improvement through feedback"
+            ];
+            document.getElementById('avatarApproachPersonal').value = approaches[Math.floor(Math.random() * approaches.length)];
+        }
+        
+        function generateRandomPractice() {
+            const practices = [
+                "Daily meditation and energy work",
+                "Prayer and connection with divine source",
+                "Yoga and movement as spiritual practice",
+                "Nature immersion and earth connection",
+                "Service to others as spiritual devotion"
+            ];
+            document.getElementById('avatarPracticeSpiritual').value = practices[Math.floor(Math.random() * practices.length)];
+        }
+        
+        // Generate avatar with animated summary
         function generateAvatar() {
             if (!usernameAvailable) {
                 alert("Please choose an available username first.");
                 return;
             }
             
-            const purpose = document.getElementById('avatarPurpose').value.trim();
-            const lookingFor = document.getElementById('avatarLookingFor').value.trim();
-            const reason = document.getElementById('avatarReason').value;
-            const strength = document.getElementById('avatarStrength').value.trim();
-            const challenge = document.getElementById('avatarChallenge').value.trim();
-            const legacy = document.getElementById('avatarLegacy').value.trim();
-            const success = document.getElementById('avatarSuccess').value.trim();
+            if (!currentAvatarType) {
+                alert("Please select an avatar purpose first.");
+                return;
+            }
+            
+            let purpose, lookingFor, strength, challenge, legacy, success, additionalField;
+            
+            if (currentAvatarType === 'PROFESSIONAL') {
+                purpose = document.getElementById('avatarPurposeProfessional').value.trim();
+                lookingFor = document.getElementById('avatarLookingForProfessional').value.trim();
+                strength = document.getElementById('avatarStrengthProfessional').value.trim();
+                challenge = document.getElementById('avatarChallengeProfessional').value.trim();
+                legacy = document.getElementById('avatarLegacyProfessional').value.trim();
+                success = document.getElementById('avatarSuccessProfessional').value.trim();
+                additionalField = document.getElementById('avatarTimelineProfessional').value.trim();
+            } else if (currentAvatarType === 'PERSONAL') {
+                purpose = document.getElementById('avatarPurposePersonal').value.trim();
+                lookingFor = document.getElementById('avatarLookingForPersonal').value.trim();
+                strength = document.getElementById('avatarStrengthPersonal').value.trim();
+                challenge = document.getElementById('avatarChallengePersonal').value.trim();
+                legacy = document.getElementById('avatarLegacyPersonal').value.trim();
+                success = document.getElementById('avatarSuccessPersonal').value.trim();
+                additionalField = document.getElementById('avatarApproachPersonal').value.trim();
+            } else if (currentAvatarType === 'SPIRITUAL') {
+                purpose = document.getElementById('avatarPurposeSpiritual').value.trim();
+                lookingFor = document.getElementById('avatarLookingForSpiritual').value.trim();
+                strength = document.getElementById('avatarStrengthSpiritual').value.trim();
+                challenge = document.getElementById('avatarChallengeSpiritual').value.trim();
+                legacy = document.getElementById('avatarLegacySpiritual').value.trim();
+                success = document.getElementById('avatarSuccessSpiritual').value.trim();
+                additionalField = document.getElementById('avatarPracticeSpiritual').value.trim();
+            }
+            
             const futureName = document.getElementById('futureName').value.trim();
             const futureCity = document.getElementById('futureCity').value;
             
-            if (!purpose || !lookingFor || !strength || !challenge || !legacy || !success || !futureName || !futureCity) { 
+            if (!purpose || !lookingFor || !strength || !challenge || !legacy || !success || !additionalField || !futureName || !futureCity) { 
                 alert("Please complete all fields for your avatar."); 
                 return; 
             }
@@ -1806,14 +2189,16 @@
                 city: futureCity,
                 tribe: selectedTribeCode,
                 color: selectedTribeColor,
-                reason: reason,
+                reason: currentAvatarType,
                 purpose: purpose,
                 lookingFor: lookingFor,
                 strength: strength,
                 challenge: challenge,
                 legacy: legacy,
                 success: success,
-                timestamp: new Date().toISOString()
+                additional: additionalField,
+                timestamp: new Date().toISOString(),
+                interactions: []
             };
             
             // Add to avatars array and save to localStorage
@@ -1830,18 +2215,43 @@
             const colorValue = getComputedStyle(colorElement).backgroundColor;
             avatarCard.style.borderColor = colorValue;
             
+            // Create summary text with typewriter effect
+            let summaryText = '';
+            if (currentAvatarType === 'PROFESSIONAL') {
+                summaryText = `This professional avatar seeks ${lookingFor} with the goal to ${purpose}. Its primary strength is ${strength} and it aims to overcome ${challenge}. It wants to leave a legacy of ${legacy} and measures success by ${success}. Timeline: ${additionalField}.`;
+            } else if (currentAvatarType === 'PERSONAL') {
+                summaryText = `This personal avatar seeks ${lookingFor} with the goal to ${purpose}. Its primary strength is ${strength} and it aims to overcome ${challenge}. It wants to leave a legacy of ${legacy} and measures success by ${success}. Approach: ${additionalField}.`;
+            } else if (currentAvatarType === 'SPIRITUAL') {
+                summaryText = `This spiritual avatar seeks ${lookingFor} with the goal to ${purpose}. Its primary strength is ${strength} and it aims to overcome ${challenge}. It wants to leave a legacy of ${legacy} and measures success by ${success}. Practice: ${additionalField}.`;
+            }
+            
             avatarCard.innerHTML = `
-                <div class="avatar-summary"> 
-                    This <span class="highlight">${reason.toLowerCase()}</span> avatar seeks <span class="highlight">${lookingFor}</span> with the goal to <span class="highlight">${purpose}</span>. 
-                    Its primary strength is <span class="highlight">${strength}</span> and it aims to overcome <span class="highlight">${challenge}</span>. 
-                    It wants to leave a legacy of <span class="highlight">${legacy}</span> and measures success by <span class="highlight">${success}</span>.
-                </div> 
+                <div class="avatar-summary" id="avatar-summary-${avatars.length}"></div>
                 <div class="avatar-id"> 
                     ${avatarIdString} 
                 </div>
             `;
             
             document.getElementById('avatarList').appendChild(avatarCard);
+            
+            // Apply typewriter effect to the summary
+            const summaryElement = document.getElementById(`avatar-summary-${avatars.length}`);
+            typewriter(summaryElement, summaryText, () => {
+                // After typing completes, add a summary tab button
+                const summaryTab = document.createElement('div');
+                summaryTab.className = 'avatar-summary-tab';
+                summaryTab.id = `summary-tab-${avatars.length}`;
+                summaryTab.innerHTML = `
+                    <div class="summary-tab-header">
+                        <div class="summary-tab-title">Interaction Summary</div>
+                        <button class="toggle-summary-btn" onclick="toggleSummaryTab(${avatars.length - 1})">Hide</button>
+                    </div>
+                    <div class="summary-tab-content">
+                        <p>This avatar has not yet interacted with its Future11 tribe. Connect to start building your summary.</p>
+                    </div>
+                `;
+                avatarCard.appendChild(summaryTab);
+            });
             
             // Store values for chat
             userFutureCity = futureCity;
@@ -1864,6 +2274,47 @@
             
             // Scroll to next section
             document.getElementById('my-avatars').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        
+        // Toggle summary tab
+        function toggleSummaryTab(avatarIndex) {
+            const summaryTab = document.getElementById(`summary-tab-${avatarIndex + 1}`);
+            const button = summaryTab.querySelector('.toggle-summary-btn');
+            
+            if (summaryTab.classList.contains('active')) {
+                summaryTab.classList.remove('active');
+                button.textContent = 'Show Summary';
+            } else {
+                summaryTab.classList.add('active');
+                button.textContent = 'Hide';
+                
+                // Update summary content with actual data if available
+                const avatar = avatars[avatarIndex];
+                if (avatar && avatar.interactions && avatar.interactions.length > 0) {
+                    let summaryContent = `<p><span class="highlight">Total Interactions:</span> ${avatar.interactions.length}</p>`;
+                    summaryContent += `<p><span class="highlight">Last Interaction:</span> ${new Date(avatar.interactions[avatar.interactions.length - 1].timestamp).toLocaleDateString()}</p>`;
+                    summaryContent += `<p><span class="highlight">Key Topics:</span> ${getTopTopics(avatar.interactions).join(', ')}</p>`;
+                    
+                    summaryTab.querySelector('.summary-tab-content').innerHTML = summaryContent;
+                }
+            }
+        }
+        
+        // Get top topics from interactions
+        function getTopTopics(interactions) {
+            const topicCount = {};
+            interactions.forEach(interaction => {
+                if (interaction.topics) {
+                    interaction.topics.forEach(topic => {
+                        topicCount[topic] = (topicCount[topic] || 0) + 1;
+                    });
+                }
+            });
+            
+            return Object.entries(topicCount)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 3)
+                .map(entry => entry[0]);
         }
         
         // Render avatar grid
@@ -1910,6 +2361,18 @@
                         <button class="avatar-action-btn glow" style="color:${accentColor}; border-color:${accentColor};" onclick="enterChatRoomWithAvatar('${avatar.id}')">
                             <i class="fas fa-comments"></i> Connect to Future 11
                         </button>
+                        <button class="avatar-action-btn" style="color:${accentColor}; border-color:${accentColor};" onclick="toggleSummaryTab(${index})">
+                            <i class="fas fa-chart-bar"></i> Summary
+                        </button>
+                    </div>
+                    <div class="avatar-summary-tab" id="summary-tab-${index + 1}">
+                        <div class="summary-tab-header">
+                            <div class="summary-tab-title">Interaction Summary</div>
+                            <button class="toggle-summary-btn" onclick="toggleSummaryTab(${index})">Hide</button>
+                        </div>
+                        <div class="summary-tab-content">
+                            <p>This avatar has not yet interacted with its Future11 tribe. Connect to start building your summary.</p>
+                        </div>
                     </div>
                 `;
                 
@@ -1927,6 +2390,7 @@
             selectedTribeColor = avatar.color;
             userFutureCity = avatar.city;
             userFutureName = avatar.name;
+            currentAvatarType = avatar.reason;
             
             // Format the Future ID for display
             document.getElementById('futureIdPart1').textContent = selectedTribeCode;
@@ -2051,24 +2515,46 @@
         
         // Add a random bot message
         function addRandomBotMessage() {
-            const topics = [
-                "What are your thoughts on blockchain in supply chain management?",
-                "I believe AI will disrupt traditional marketing strategies",
-                "Looking for co-founders with tech background for my startup",
-                "Sustainability is key in modern business models",
-                "We just secured seed funding for our health tech startup",
-                "The future of work is definitely remote-first",
-                "Impact investing is gaining serious traction these days",
-                "How do you all handle work-life balance as entrepreneurs?",
-                "We're launching our MVP next week - any advice?",
-                "What industries do you think are most ripe for disruption?",
-                "Has anyone experimented with Web3 technologies yet?",
-                "How important is company culture in early-stage startups?",
-                "What metrics do you track for your early-stage ventures?",
-                "Bootstrapping vs VC funding - what's your experience?",
-                "What's the biggest challenge you've faced scaling your business?"
-            ];
-            const randomTopic = topics[Math.floor(Math.random() * topics.length)];
+            const topics = {
+                PROFESSIONAL: [
+                    "What are your thoughts on blockchain in supply chain management?",
+                    "I believe AI will disrupt traditional marketing strategies",
+                    "Looking for co-founders with tech background for my startup",
+                    "Sustainability is key in modern business models",
+                    "We just secured seed funding for our health tech startup",
+                    "The future of work is definitely remote-first",
+                    "Impact investing is gaining serious traction these days",
+                    "How do you all handle work-life balance as entrepreneurs?",
+                    "We're launching our MVP next week - any advice?",
+                    "What industries do you think are most ripe for disruption?"
+                ],
+                PERSONAL: [
+                    "How do you maintain motivation during challenging times?",
+                    "What personal development books have impacted you most?",
+                    "I'm working on improving my communication skills",
+                    "How do you balance personal goals with family responsibilities?",
+                    "What wellness practices do you incorporate daily?",
+                    "I'm exploring new hobbies to expand my perspective",
+                    "How do you handle stress and prevent burnout?",
+                    "What relationships have been most transformative for you?",
+                    "I'm working on creating better boundaries in my life",
+                    "How do you define success in your personal life?"
+                ],
+                SPIRITUAL: [
+                    "What meditation practices have you found most effective?",
+                    "How do you integrate spiritual insights into daily life?",
+                    "I've been experiencing powerful synchronicities lately",
+                    "What role does gratitude play in your spiritual practice?",
+                    "How do you navigate the dark night of the soul?",
+                    "I'm exploring different energy healing modalities",
+                    "What ancient wisdom traditions resonate with you?",
+                    "How do you maintain higher consciousness in challenging situations?",
+                    "I'm working on dissolving ego identification",
+                    "What does spiritual community mean to you?"
+                ]
+            };
+            
+            const randomTopic = topics[currentAvatarType][Math.floor(Math.random() * topics[currentAvatarType].length)];
             addBotMessage(randomTopic);
         }
         
